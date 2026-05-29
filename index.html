@@ -328,8 +328,46 @@
   /* ===== PRICING ===== */
   .pricing { padding: 100px 0; }
   .pricing-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 28px; margin-top: 56px; align-items: start;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 22px; margin-top: 56px; align-items: start;
+  }
+  @media (max-width: 1100px) {
+    .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .pricing-grid { grid-template-columns: 1fr; }
+  }
+  .plan-pertag {
+    font-size: 0.78rem;
+    color: var(--cyan);
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: 0.2px;
+  }
+  .plan-strikethrough {
+    text-decoration: line-through;
+    color: var(--soft);
+    opacity: 0.6;
+    font-size: 0.75rem;
+    margin-left: 4px;
+  }
+  .plan-badge-save {
+    display: inline-block;
+    background: rgba(86,207,225,0.12);
+    border: 1px solid rgba(86,207,225,0.3);
+    color: var(--cyan);
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .plan-badge-save.save-featured {
+    background: rgba(240,165,0,0.15);
+    border-color: rgba(240,165,0,0.4);
+    color: var(--gold);
   }
   .price-card {
     background: var(--glass);
@@ -643,6 +681,7 @@
     .nav-logo { font-size: 1.1rem; }
     .price-card.featured { transform: scale(1); }
     .price-card.featured:hover { transform: translateY(-6px); }
+    .pricing-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .modal { padding: 28px 24px; }
     .stats-row { flex-direction: column; }
     .stat-item { border-right: none; border-bottom: 1px solid var(--glass-border); }
@@ -811,11 +850,31 @@
       <p class="section-desc" style="margin:0 auto">Pilih paket yang sesuai dengan kebutuhan gerejamu.</p>
     </div>
     <div class="pricing-grid reveal">
+      <!-- 1 BULAN -->
+      <div class="price-card">
+        <div class="plan-name">1 BULAN</div>
+        <div class="plan-price">Rp 49<small>.000</small></div>
+        <div class="plan-period">Akses penuh selama 1 bulan · 1 Gereja</div>
+        <div class="plan-pertag">≈ Rp 49.000 / bulan</div>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Semua Fitur Lengkap</li>
+          <li><span class="check">✓</span> Database Firebase Pribadi</li>
+          <li><span class="check">✓</span> Multi-Role Login (Admin, Guru, dll)</li>
+          <li><span class="check">✓</span> Laporan Otomatis Bulanan</li>
+          <li><span class="cross">✗</span> <span style="opacity:0.5">Kustomisasi Logo</span></li>
+          <li><span class="cross">✗</span> <span style="opacity:0.5">Support WA</span></li>
+        </ul>
+        <button class="btn-order btn-order-ghost" onclick="openOrder('Paket 1 Bulan', '49.000')">Coba Sekarang ✦</button>
+      </div>
+
       <!-- 3 BULAN -->
       <div class="price-card">
+        <div class="plan-badge-save">Hemat 19%</div>
         <div class="plan-name">3 BULAN</div>
-        <div class="plan-price">Rp 99<small>.000</small></div>
+        <div class="plan-price">Rp 119<small>.000</small></div>
         <div class="plan-period">Akses penuh selama 3 bulan · 1 Gereja</div>
+        <div class="plan-pertag">≈ Rp 39.700 / bulan</div>
         <hr class="plan-divider">
         <ul class="plan-features">
           <li><span class="check">✓</span> Semua Fitur Lengkap</li>
@@ -825,32 +884,36 @@
           <li><span class="check">✓</span> Kustomisasi Nama Gereja</li>
           <li><span class="check">✓</span> Dukungan via WA 1 Bulan</li>
         </ul>
-        <button class="btn-order" onclick="openOrder('Paket 3 Bulan', '99.000')">Pesan Sekarang ✦</button>
+        <button class="btn-order" onclick="openOrder('Paket 3 Bulan', '119.000')">Pesan Sekarang ✦</button>
       </div>
 
       <!-- 6 BULAN -->
       <div class="price-card featured">
         <div class="badge-popular">TERPOPULER</div>
+        <div class="plan-badge-save save-featured">Hemat 32%</div>
         <div class="plan-name">6 BULAN</div>
-        <div class="plan-price">Rp 179<small>.000</small></div>
+        <div class="plan-price">Rp 199<small>.000</small></div>
         <div class="plan-period">Akses penuh selama 6 bulan · 1 Gereja</div>
+        <div class="plan-pertag">≈ Rp 33.200 / bulan</div>
         <hr class="plan-divider">
         <ul class="plan-features">
           <li><span class="check">✓</span> Semua Fitur Lengkap</li>
           <li><span class="check">✓</span> Database Firebase Pribadi</li>
           <li><span class="check">✓</span> Multi-Role Login (Admin, Guru, dll)</li>
           <li><span class="check">✓</span> Laporan Otomatis Bulanan</li>
-          <li><span class="check">✓</span> Kustomisasi Nama Gereja</li>
-          <li><span class="check">✓</span> Dukungan via WA 3 Bulan</li>
+          <li><span class="check">✓</span> Kustomisasi Logo & Nama Gereja</li>
+          <li><span class="check">✓</span> Dukungan via WA Full 6 Bulan</li>
         </ul>
-        <button class="btn-order" onclick="openOrder('Paket 6 Bulan', '179.000')">Pesan Sekarang ✦</button>
+        <button class="btn-order" onclick="openOrder('Paket 6 Bulan', '199.000')">Pesan Sekarang ✦</button>
       </div>
 
       <!-- 1 TAHUN -->
       <div class="price-card">
+        <div class="plan-badge-save">Hemat 44%</div>
         <div class="plan-name">1 TAHUN</div>
-        <div class="plan-price">Rp 299<small>.000</small></div>
+        <div class="plan-price">Rp 329<small>.000</small></div>
         <div class="plan-period">Akses penuh selama 1 tahun · 1 Gereja</div>
+        <div class="plan-pertag">≈ Rp 27.400 / bulan <span class="plan-strikethrough">Rp 588.000</span></div>
         <hr class="plan-divider">
         <ul class="plan-features">
           <li><span class="check">✓</span> Semua Fitur Lengkap</li>
@@ -858,10 +921,11 @@
           <li><span class="check">✓</span> Multi-Role Login (Admin, Guru, dll)</li>
           <li><span class="check">✓</span> Laporan Otomatis Bulanan</li>
           <li><span class="check">✓</span> Kustomisasi Penuh (Logo, Nama Gereja)</li>
-          <li><span class="check">✓</span> Dukungan via WA 6 Bulan</li>
+          <li><span class="check">✓</span> Dukungan via WA Full 1 Tahun</li>
           <li><span class="check">✓</span> Setup & Training Online Gratis</li>
+          <li><span class="check">✓</span> Update Fitur Gratis Selama 1 Tahun</li>
         </ul>
-        <button class="btn-order" onclick="openOrder('Paket 1 Tahun', '299.000')">Pesan Sekarang ✦</button>
+        <button class="btn-order" onclick="openOrder('Paket 1 Tahun', '329.000')">Pesan Sekarang ✦</button>
       </div>
     </div>
 
@@ -932,7 +996,7 @@
       <h2 class="section-title">Pelayanan Yang Lebih Tertib<br>Dimulai Dari Sini</h2>
       <p class="section-desc">Bergabunglah bersama gereja-gereja yang sudah membuktikan betapa mudahnya mengelola Sekolah Minggu dengan SMManager.</p>
       <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:40px">
-        <button class="btn-primary" style="border:none;cursor:pointer;font-size:1rem" onclick="openOrder('Paket 6 Bulan', '179.000')">🎯 Dapatkan Akses Sekarang</button>
+        <button class="btn-primary" style="border:none;cursor:pointer;font-size:1rem" onclick="openOrder('Paket 6 Bulan', '199.000')">🎯 Dapatkan Akses Sekarang</button>
         <a href="https://wa.me/6285249037024?text=Halo%2C%20saya%20ingin%20tanya%20tentang%20SMManager" target="_blank" class="btn-secondary">💬 Tanya via WhatsApp</a>
       </div>
       <p style="margin-top:24px;font-size:0.82rem;color:var(--soft)">⚡ Garansi 7 hari · 🔒 Setup mudah · 💛 Dibuat dengan hati untuk pelayanan</p>
@@ -982,9 +1046,10 @@
       <div class="form-group">
         <label>Paket</label>
         <select id="buyerPlan">
-          <option value="Paket 3 Bulan - Rp 99.000">Paket 3 Bulan – Rp 99.000</option>
-          <option value="Paket 6 Bulan - Rp 179.000">Paket 6 Bulan – Rp 179.000</option>
-          <option value="Paket 1 Tahun - Rp 299.000">Paket 1 Tahun – Rp 299.000</option>
+          <option value="Paket 1 Bulan - Rp 49.000">Paket 1 Bulan – Rp 49.000</option>
+          <option value="Paket 3 Bulan - Rp 119.000">Paket 3 Bulan – Rp 119.000</option>
+          <option value="Paket 6 Bulan - Rp 199.000">Paket 6 Bulan – Rp 199.000</option>
+          <option value="Paket 1 Tahun - Rp 329.000">Paket 1 Tahun – Rp 329.000</option>
         </select>
       </div>
       <div class="form-group">
@@ -1035,7 +1100,7 @@
 
       <div class="price-summary" id="priceSummary">
         <span class="label">Total yang perlu ditransfer:</span>
-        <span class="amount" id="priceDisplay">Rp 299.000</span>
+        <span class="amount" id="priceDisplay">Rp 199.000</span>
       </div>
 
       <button class="btn-submit" onclick="submitOrder()">
@@ -1058,7 +1123,7 @@
 <script>
   // ===== MODAL =====
   let currentPlan = 'Paket 6 Bulan';
-  let currentPrice = '179.000';
+  let currentPrice = '199.000';
 
   function openOrder(plan, price) {
     currentPlan = plan;
@@ -1070,12 +1135,10 @@
 
     // Set select value
     const sel = document.getElementById('buyerPlan');
-    for (let i = 0; i < sel.options.length; i++) {
-      if (sel.options[i].value.includes(plan.split(' ')[0])) { sel.selectedIndex = i; break; }
-    }
-    if (plan === 'Paket 3 Bulan') sel.selectedIndex = 0;
-    else if (plan === 'Paket 6 Bulan') sel.selectedIndex = 1;
-    else sel.selectedIndex = 2;
+    if (plan === 'Paket 1 Bulan') sel.selectedIndex = 0;
+    else if (plan === 'Paket 3 Bulan') sel.selectedIndex = 1;
+    else if (plan === 'Paket 6 Bulan') sel.selectedIndex = 2;
+    else sel.selectedIndex = 3;
 
     document.getElementById('formState').style.display = 'block';
     document.getElementById('successState').style.display = 'none';
